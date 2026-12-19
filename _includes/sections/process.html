@@ -1,0 +1,28 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<section class="steps" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">작업 과정</span>
+      <h2>그림책 한 권이 완성되는 네 단계</h2>
+      <p>『{{ featured.title }}』은 표지를 기준 이미지로 삼아 캐릭터와 화풍을 끝까지 같게 유지했습니다.</p>
+    </div>
+    <div class="step-grid">
+      <article class="step">
+        <div class="thumb"><img src="{{ featured.images[0] | relative_url }}" alt="기준 이미지가 된 표지" style="object-position:center 75%"></div>
+        <div class="body"><span class="num">1</span><h3>표지를 기준으로 삼기</h3><p>캐릭터와 화풍이 담긴 표지 한 장을 먼저 완성합니다.</p></div>
+      </article>
+      <article class="step">
+        <div class="thumb"><img src="{{ featured.images[2] | relative_url }}" alt="ImageGen으로 만든 삽화"></div>
+        <div class="body"><span class="num">2</span><h3>삽화 생성</h3><p>ChatGPT ImageGen으로 삽화 6점을 만들고 연출은 직접 정합니다.</p></div>
+      </article>
+      <article class="step">
+        <div class="thumb code">&lt;section class="spread"&gt;<br>&nbsp;&nbsp;&lt;div class="text-page"&gt;<br>&nbsp;&nbsp;&lt;div class="art-page"&gt;<br>&lt;/section&gt;</div>
+        <div class="body"><span class="num">3</span><h3>A4 조판</h3><p>글 쪽과 그림 쪽이 짝을 이루는 펼침면을 HTML·CSS로 짭니다.</p></div>
+      </article>
+      <article class="step">
+        <div class="thumb pdf"><div>PDF<small>22MB → 2.2MB</small></div></div>
+        <div class="body"><span class="num">4</span><h3>PDF 출판</h3><p>Edge로 PDF를 내보내고 어디서나 열리도록 용량을 줄입니다.</p></div>
+      </article>
+    </div>
+  </div>
+</section>

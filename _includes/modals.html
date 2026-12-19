@@ -1,0 +1,22 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<dialog class="modal" id="projModal" aria-labelledby="pmTitle">
+  <button type="button" class="pm-close" id="pmClose" aria-label="닫기">✕</button>
+  <div class="pm-art" id="pmArt"></div>
+  <div class="pm-body">
+    <div class="top"><span class="badge" id="pmCat"></span><span id="pmYear"></span></div>
+    <h3 id="pmTitle"></h3>
+    <span class="role" id="pmRole"></span>
+    <p id="pmDesc"></p>
+    <dl class="pm-facts"><div><dt>출판 · 기관</dt><dd id="pmPub"></dd></div><div><dt>규모</dt><dd id="pmFmt"></dd></div></dl>
+    <div class="tags" id="pmTools"></div>
+  </div>
+</dialog>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="삽화 크게 보기">
+  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <button class="lb-prev" id="lbPrev" aria-label="이전">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-next" id="lbNext" aria-label="다음">›</button>
+</div>
+
+<script>window.PROJECTS = {{ projects | jsonify }};</script>

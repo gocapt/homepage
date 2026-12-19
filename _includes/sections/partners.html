@@ -1,0 +1,9 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<section class="strip">
+  <div class="wrap">
+    <p class="eyebrow">함께 작업한 곳 (모두 가상)</p>
+    <div class="logos">
+      {% for p in projects %}{% if p.publisher %}<span>{{ p.publisher | remove: " (가상)" }}</span>{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

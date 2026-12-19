@@ -1,0 +1,19 @@
+title: 한아림
+description: 6~8세 어린이를 위한 그림책을 쓰고 그리는 작가 한아림의 포트폴리오. 모든 인물·단체·연락처는 실습용 가상 데이터입니다.
+lang: ko
+
+# GitHub Pages 배포 주소에 맞춰 바꾸세요.
+#  - 이 저장소는 gocapt/homepage 이므로 프로젝트 사이트입니다: https://gocapt.github.io/homepage
+#  - 사용자 사이트(<아이디>.github.io 저장소)로 옮기면 baseurl을 비웁니다.
+url: "https://gocapt.github.io"
+baseurl: "/homepage"
+
+resume_pdf: /assets/files/arim-han-resume.pdf
+
+markdown: kramdown
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules

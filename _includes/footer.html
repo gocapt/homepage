@@ -1,0 +1,12 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true"></span>{{ profile.name }}</div><p style="margin-top:12px">{{ profile.title }}</p></div>
+      <div><h4>둘러보기</h4><a href="#about">소개</a><a href="#process">작업 과정</a><a href="#featured">대표작</a></div>
+      <div><h4>더 보기</h4><a href="#projects">프로젝트</a><a href="#skills">기술</a><a href="{{ site.resume_pdf | relative_url }}">이력서 PDF</a></div>
+      <div><h4>연락</h4><a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% for s in profile.social %}<a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}</div>
+    </div>
+    <div class="foot-note"><span>© 2026 {{ profile.name }}</span><span>이 사이트의 인물·단체·연락처·수상 내역은 실습용 가상 데이터입니다.</span></div>
+  </div>
+</footer>

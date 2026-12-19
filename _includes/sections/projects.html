@@ -1,0 +1,29 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">프로젝트</span>
+      <h2>그림책 너머의 작업들</h2>
+      <p>삽화, 교육 콘텐츠, 공공 프로젝트까지 어린이가 만나는 자리마다 그림을 놓았습니다.</p>
+    </div>
+    <div class="cards">
+      {% for p in projects %}{% unless p.featured %}
+      <article class="card">
+        {% if p.thumbnail %}
+        <div class="art photo"><img src="{{ p.thumbnail | relative_url }}" alt="{{ p.title }}"></div>
+        {% else %}
+        <div class="art" style="--a:{{ p.art.from | default: '#2563c9' }};--b:{{ p.art.to | default: '#8ec5ff' }}"><svg viewBox="0 0 240 170" role="img" aria-label="{{ p.category }} 아이콘 일러스트">{% include art/icon.svg icon=p.art.icon %}</svg></div>
+        {% endif %}
+        <div class="card-body">
+          <div class="top"><span class="badge">{{ p.category }}</span><span>{{ p.year }}</span></div>
+          <h3>{{ p.title }}</h3>
+          <span class="role">{{ p.role | join: " · " }}</span>
+          <p>{{ p.summary }}</p>
+          <div class="tags">{% for t in p.tools %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+          <button type="button" class="more" data-id="{{ p.id }}">자세히 보기 →</button>
+        </div>
+      </article>
+      {% endunless %}{% endfor %}
+    </div>
+  </div>
+</section>

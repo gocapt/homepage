@@ -1,0 +1,31 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<section class="hero">
+  <div class="wrap">
+    <h1>작은 용기가 밤하늘을 밝히는<br>이야기를 그립니다.</h1>
+    <p class="sub">{{ profile.tagline }} 6~8세 어린이를 위한 그림책을 쓰고 그리는 작가 {{ profile.name }}입니다. 아이가 혼자 읽어도 어른이 읽어 주어도 좋은 이야기를 만듭니다.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#featured">대표작 보기</a>
+      <a class="btn btn-outline" href="{{ site.resume_pdf | relative_url }}" target="_blank" rel="noopener">이력서 보기 →</a>
+    </div>
+    <div class="stage">
+      <span class="chip c1"><i>★</i>삽화 6점</span>
+      <span class="chip c2"><i>★</i>A4 · 12쪽</span>
+      <span class="chip c3"><i>★</i>6~8세 독자</span>
+      <div class="window">
+        <div class="window-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="title">{{ featured.title }}</span>
+          <span class="pill">{{ featured.year }} 신작</span>
+        </div>
+        <div class="window-body">
+          <figure class="cover"><img src="{{ featured.thumbnail | relative_url }}" alt="달빛 아래 언덕에서 반딧불이를 올려다보는 아기 토끼 보미, 그림책 표지"></figure>
+          <div class="spreads">
+            {% for img in featured.images offset: 1 limit: 4 %}
+            <img src="{{ img | relative_url }}" alt="『{{ featured.title }}』 삽화 {{ forloop.index }}">
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

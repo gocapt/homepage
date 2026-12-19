@@ -1,0 +1,32 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<section class="dark" id="featured">
+  <div class="wrap">
+    <div class="featured">
+      <div class="cover"><img src="{{ featured.thumbnail | relative_url }}" alt="『{{ featured.title }}』 표지"></div>
+      <div>
+        <span class="eyebrow">대표작 · {{ featured.year }}</span>
+        <h2>{{ featured.title }}</h2>
+        <p class="lead">{{ featured.summary }}</p>
+        <ul class="facts">
+          <li><b>역할</b>{{ featured.role | join: " · " }}</li>
+          <li><b>출판</b>{{ featured.publisher }}</li>
+          <li><b>판형</b>{{ featured.format }}</li>
+          <li><b>분류</b>{{ featured.category }}</li>
+        </ul>
+        <p>{{ featured.description }}</p>
+        <div class="tags" style="margin-top:18px">{% for t in featured.tools %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+        {% if featured.attachment %}
+        <div class="actions">
+          <a class="btn btn-light" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">{{ featured.attachment.label }}</a>
+          <a class="btn btn-ghost-light" href="{{ featured.attachment.file | relative_url }}" download>다운로드</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="gallery" id="gallery">
+      {% for img in featured.images %}
+      <button type="button" data-i="{{ forloop.index0 }}"><img src="{{ img | relative_url }}" alt="{{ featured.title }} 삽화 {{ forloop.index }} 확대"></button>
+      {% endfor %}
+    </div>
+  </div>
+</section>

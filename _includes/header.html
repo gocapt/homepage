@@ -1,0 +1,20 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<div class="announce">신작 그림책 『{{ featured.title }}』이 나왔습니다 ✨ <a href="#featured">지금 보기</a></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>{{ profile.name }} <small>{{ profile.nameEn }}</small></a>
+    <nav class="menu" id="menu" aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#process">작업 과정</a>
+      <a href="#featured">대표작</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#skills">기술</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="link" href="{{ site.resume_pdf | relative_url }}" style="font-weight:600;text-decoration:none">이력서 PDF</a>
+      <a class="btn btn-primary btn-sm" href="#contact">연락하기</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu">메뉴</button>
+    </div>
+  </div>
+</header>

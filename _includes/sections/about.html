@@ -1,0 +1,29 @@
+{% assign profile = site.data.profile %}{% assign projects = site.data.projects.projects %}{% assign skills = site.data.skills.skills %}{% for p in projects %}{% if p.featured %}{% assign featured = p %}{% endif %}{% endfor %}
+<section class="feature" id="about">
+  <div class="wrap">
+    <div class="text">
+      <span class="eyebrow">소개</span>
+      <h2>아이의 눈높이에서 시작하는 그림책</h2>
+      <p>{{ profile.about }}</p>
+      <a class="link-arrow" href="{{ site.resume_pdf | relative_url }}" target="_blank" rel="noopener">전체 이력서 보기 →</a>
+    </div>
+    <div class="dots">
+      <div class="panel">
+        <h4>학력</h4>
+        <ul class="timeline">
+          {% for e in profile.education %}
+          <li><span><b>{{ e.school }}</b> {{ e.major }}</span><time>{{ e.period }}</time></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>수상</h4>
+        <ul class="timeline">
+          {% for a in profile.awards %}
+          <li><span><b>{{ a.name }}</b><br><span class="meta">{{ a.work }}</span></span><time>{{ a.year }}</time></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
